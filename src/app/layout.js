@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import ReduxProvider from "@/Redux/ReduxProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,10 +26,12 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Header></Header>
-        <Navbar></Navbar>
-        {children}
-        <Footer></Footer>
+        <ReduxProvider>
+          <Header></Header>
+          <Navbar></Navbar>
+          {children}
+          <Footer></Footer>
+        </ReduxProvider>
       </body>
     </html>
   );

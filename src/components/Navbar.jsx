@@ -5,10 +5,12 @@ import { Menu, X, Heart, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { useSelector } from "react-redux";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const cartItems = useSelector((state) => state.cart.items);
 
   const navLinks = [
     { href: "/", label: "HOME" },
@@ -25,13 +27,13 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
 
         {/* Logo */}
-        <div className="flex items-center gap-3">
+        <Link href={'/'} className="flex items-center gap-3">
           <img src="/assets/favicon.png" alt="logo" className="w-10 h-10" />
           <h1 className="text-2xl font-bold">
             <span className="text-teal-500">Edu</span>
             <span className="text-gray-800">Care</span>
           </h1>
-        </div>
+        </Link>
 
         {/* Desktop Menu */}
         <nav className="hidden lg:flex items-center gap-10 text-sm font-semibold relative">
@@ -70,15 +72,15 @@ const Navbar = () => {
           </motion.div>
 
           {/* Cart */}
-          <motion.div
+          <Link href={'/showAddtCart'}
             whileHover={{ scale: 1.1 }}
             className="relative w-10 h-10 flex items-center justify-center rounded-full border border-gray-300 cursor-pointer transition"
           >
             <ShoppingCart size={20} className="text-gray-700" />
             <span className="absolute -top-1 -right-1 text-xs bg-teal-500 text-white w-4 h-4 rounded-full flex items-center justify-center">
-              0
+              {cartItems.length}
             </span>
-          </motion.div>
+          </Link>
 
           {/* CTA Button */}
           <motion.button
@@ -98,12 +100,12 @@ const Navbar = () => {
             </span>
           </div>
 
-          <div className="relative w-9 h-9 flex items-center justify-center rounded-full border border-gray-300">
+          <Link href={'/showAddtCart'} className="relative w-9 h-9 flex items-center justify-center rounded-full border border-gray-300">
             <ShoppingCart size={18} className="text-gray-700" />
             <span className="absolute -top-1 -right-1 text-[10px] bg-teal-500 text-white w-4 h-4 rounded-full flex items-center justify-center">
-              0
+              {cartItems.length}
             </span>
-          </div>
+          </Link>
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

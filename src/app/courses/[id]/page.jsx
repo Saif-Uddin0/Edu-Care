@@ -11,10 +11,13 @@ import {
 } from "lucide-react";
 import { FaShare } from "react-icons/fa";
 import { motion } from "framer-motion";
+import { useDispatch } from "react-redux";
+import { addToCart } from "@/Redux/CartSlice";
 
 const CourseDetails = () => {
   const { id } = useParams();
   const [course, setCourse] = useState(null);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     fetch("/data/courses.json")
@@ -129,7 +132,7 @@ const CourseDetails = () => {
           <div className="border border-gray-200 rounded-xl p-6 bg-white shadow-sm hover:shadow-lg transition-shadow duration-300">
             <h3 className="text-3xl font-bold">${course.price}</h3>
 
-            <button className="w-full mt-5 py-3 bg-[#07A698] text-white rounded-xl font-semibold hover:bg-teal-700 transition">
+            <button onClick={()=> dispatch(addToCart(course))} className="w-full mt-5 py-3 bg-[#07A698] text-white rounded-xl font-semibold hover:bg-teal-700 transition">
               Add To Cart
             </button>
 
